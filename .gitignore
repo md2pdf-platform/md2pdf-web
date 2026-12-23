@@ -9,9 +9,6 @@ coverage/
 # Logs
 *.log
 
-# Tooling caches
-.fossil/
-
 # OS files
 .DS_Store
 Thumbs.db

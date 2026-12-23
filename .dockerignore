@@ -4,8 +4,6 @@ dev-dist
 coverage
 .git
 .github
-.devin
-.fossil
 assets
 *.log
 *.md
