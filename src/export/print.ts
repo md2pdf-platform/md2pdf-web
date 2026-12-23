@@ -1,10 +1,10 @@
 import type { Polisher } from 'pagedjs';
-import { resolveDocumentTitle } from '../markdown/meta';
 import {
   buildPageCss,
   buildPagedPageCss,
+  resolveDocumentTitle,
   type PageSettings,
-} from './pageSettings';
+} from '@overklassniy/md2pdf-core';
 
 const PRINT_ROOT_ID = 'print-root';
 export const PAGE_STYLE_ID = 'md2pdf-page-style';

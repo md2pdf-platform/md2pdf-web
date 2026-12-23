@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { printDocument } from './print';
-import { DEFAULT_PAGE_SETTINGS } from './pageSettings';
+import { DEFAULT_PAGE_SETTINGS } from '@overklassniy/md2pdf-core';
 
 // preview() args captured per call: (content, stylesheets, renderTo).
 const previewSpy = vi.hoisted(() => ({

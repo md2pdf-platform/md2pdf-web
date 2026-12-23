@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { PageSettings } from '../export/pageSettings';
+import type { PageSettings } from '@overklassniy/md2pdf-core';
 
 export interface AppContextValue {
   text: string;

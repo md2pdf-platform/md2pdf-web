@@ -1,4 +1,4 @@
-import { resolveDocumentTitle, toFileName } from '../markdown/meta';
+import { resolveDocumentTitle, toFileName } from '@overklassniy/md2pdf-core';
 import { PAGE_STYLE_ID } from './print';
 
 /**

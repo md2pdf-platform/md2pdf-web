@@ -4,7 +4,7 @@ import {
   remarkPlugins,
   rehypePlugins,
   remarkRehypeOptions,
-} from '../../markdown/pipeline';
+} from '@overklassniy/md2pdf-core';
 import {
   markdownComponents,
   markdownUrlTransform,

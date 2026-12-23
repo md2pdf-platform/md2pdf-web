@@ -1,5 +1,5 @@
 import Dropdown from './Dropdown';
-import { type PageSettings } from '../../export/pageSettings';
+import { type PageSettings } from '@overklassniy/md2pdf-core';
 import styles from './Header.module.scss';
 
 interface SettingsPanelProps {

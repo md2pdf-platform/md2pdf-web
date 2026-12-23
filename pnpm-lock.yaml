@@ -178,6 +178,9 @@ importers:
       '@codemirror/view':
         specifier: ^6.43.13
         version: 6.43.13
+      '@overklassniy/md2pdf-core':
+        specifier: github:md2pdf-platform/md2pdf-core#semver:^0.1.0
+        version: git+https://github.com/md2pdf-platform/md2pdf-core.git#b37024486d6d83492aa117f7c8405ce5e9f991d3
       '@uiw/codemirror-theme-github':
         specifier: ^4.25.11
         version: 4.25.11(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
@@ -190,24 +193,12 @@ importers:
       github-markdown-css:
         specifier: ^5.9.0
         version: 5.9.0
-      github-slugger:
-        specifier: ^2.0.0
-        version: 2.0.0
       highlight.js:
         specifier: ^11.12.0
         version: 11.12.0
       katex:
         specifier: ^0.16.47
         version: 0.16.47
-      mdast-util-find-and-replace:
-        specifier: ^3.0.2
-        version: 3.0.2
-      mdast-util-to-string:
-        specifier: ^4.0.0
-        version: 4.0.0
-      mermaid:
-        specifier: ^13.0.0
-        version: 13.0.0
       normalize.css:
         specifier: ^8.0.1
         version: 8.0.1
@@ -223,60 +214,9 @@ importers:
       react-markdown:
         specifier: ^10.1.0
         version: 10.1.0(@types/react@19.3.0)(react@19.3.0)
-      rehype-autolink-headings:
-        specifier: ^7.1.0
-        version: 7.1.0
-      rehype-external-links:
-        specifier: ^3.0.0
-        version: 3.0.0
-      rehype-highlight:
-        specifier: ^7.0.2
-        version: 7.0.2
-      rehype-katex:
-        specifier: ^7.0.1
-        version: 7.0.1
-      rehype-raw:
-        specifier: ^7.0.0
-        version: 7.0.0
-      rehype-slug:
-        specifier: ^6.0.0
-        version: 6.0.0
-      remark-definition-list:
-        specifier: ^2.0.0
-        version: 2.0.0
-      remark-directive:
-        specifier: ^4.0.0
-        version: 4.0.0
-      remark-flexible-markers:
-        specifier: ^1.3.6
-        version: 1.3.6(unified@11.0.5)
-      remark-frontmatter:
-        specifier: ^5.0.0
-        version: 5.0.0
-      remark-gemoji:
-        specifier: ^8.0.0
-        version: 8.0.0
-      remark-gfm:
-        specifier: ^4.0.1
-        version: 4.0.1
       remark-github-blockquote-alert:
         specifier: ^2.1.0
         version: 2.1.0
-      remark-math:
-        specifier: ^6.0.0
-        version: 6.0.0
-      remark-smartypants:
-        specifier: ^3.0.3
-        version: 3.0.3
-      unified:
-        specifier: ^11.0.5
-        version: 11.0.5
-      unist-util-visit:
-        specifier: ^5.1.0
-        version: 5.1.0
-      yaml:
-        specifier: ^2.9.1
-        version: 2.9.1
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -287,9 +227,6 @@ importers:
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@types/mdast':
-        specifier: ^4.0.4
-        version: 4.0.4
       '@types/node':
         specifier: ^26.6.2
         version: 26.6.2
@@ -299,9 +236,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
-      '@types/unist':
-        specifier: ^3.0.3
-        version: 3.0.3
       '@vitejs/plugin-react':
         specifier: ^6.1.1
         version: 6.1.1(vite@8.3.0(@types/node@26.6.2)(sass@1.105.0)(terser@5.51.2)(yaml@2.9.1))
@@ -326,9 +260,6 @@ importers:
       prettier:
         specifier: ^3.9.9
         version: 3.9.9
-      remark-parse:
-        specifier: ^11.0.0
-        version: 11.0.0
       sass:
         specifier: ^1.105.0
         version: 1.105.0
@@ -1429,6 +1360,11 @@ packages:
     cpu: [x64]
     os: [linux]
     libc: [glibc]
+
+  '@overklassniy/md2pdf-core@git+https://github.com/md2pdf-platform/md2pdf-core.git#b37024486d6d83492aa117f7c8405ce5e9f991d3':
+    resolution: {commit: b37024486d6d83492aa117f7c8405ce5e9f991d3, repo: https://github.com/md2pdf-platform/md2pdf-core.git, type: git}
+    version: 0.1.0
+    engines: {node: '>=22'}
 
   '@oxc-project/types@0.150.0':
     resolution: {integrity: sha512-rDS5/31E9HfPl/CIzGrn0DOlvBbXFseQ5URJ9sYMfstbKLD/c6Gm9vmRzRGDdAXyOIL4zmO37lc9RIwYqVruZw==}
@@ -3449,6 +3385,9 @@ packages:
   rehype-slug@6.0.0:
     resolution: {integrity: sha512-lWyvf/jwu+oS5+hL5eClVd3hNdmwM1kAC0BUvEGD19pajQMIzcNUd/k9GsfQ+FfECvX+JE+e9/btsKH0EjJT6A==}
 
+  rehype-stringify@10.0.1:
+    resolution: {integrity: sha512-k9ecfXHmIPuFVI61B9DeLPN0qFHfawM6RsuX48hoqlaKSF61RskNjSm1lI8PhBEM0MRdLxVVm4WmTqJQccH9mA==}
+
   remark-definition-list@2.0.0:
     resolution: {integrity: sha512-OOJ0zUrfUGITUNxOBnsipyFUjqq1m4AgYOqQk10jDXyz+RoODJL3qYvRn8qzYQDzRnz1wlCP3dbDEOpl05LlQw==}
 
@@ -5459,6 +5398,41 @@ snapshots:
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
+
+  '@overklassniy/md2pdf-core@git+https://github.com/md2pdf-platform/md2pdf-core.git#b37024486d6d83492aa117f7c8405ce5e9f991d3':
+    dependencies:
+      github-markdown-css: 5.9.0
+      github-slugger: 2.0.0
+      hast-util-from-html: 2.0.3
+      highlight.js: 11.12.0
+      html-url-attributes: 3.0.1
+      katex: 0.16.47
+      mdast-util-find-and-replace: 3.0.2
+      mdast-util-to-string: 4.0.0
+      mermaid: 13.0.0
+      rehype-autolink-headings: 7.1.0
+      rehype-external-links: 3.0.0
+      rehype-highlight: 7.0.2
+      rehype-katex: 7.0.1
+      rehype-raw: 7.0.0
+      rehype-slug: 6.0.0
+      rehype-stringify: 10.0.1
+      remark-definition-list: 2.0.0
+      remark-directive: 4.0.0
+      remark-flexible-markers: 1.3.6(unified@11.0.5)
+      remark-frontmatter: 5.0.0
+      remark-gemoji: 8.0.0
+      remark-gfm: 4.0.1
+      remark-github-blockquote-alert: 2.1.0
+      remark-math: 6.0.0
+      remark-parse: 11.0.0
+      remark-rehype: 11.1.2
+      remark-smartypants: 3.0.3
+      unified: 11.0.5
+      unist-util-visit: 5.1.0
+      yaml: 2.9.1
+    transitivePeerDependencies:
+      - supports-color
 
   '@oxc-project/types@0.150.0': {}
 
@@ -7888,6 +7862,12 @@ snapshots:
       hast-util-heading-rank: 3.0.0
       hast-util-to-string: 3.0.1
       unist-util-visit: 5.1.0
+
+  rehype-stringify@10.0.1:
+    dependencies:
+      '@types/hast': 3.0.5
+      hast-util-to-html: 9.0.5
+      unified: 11.0.5
 
   remark-definition-list@2.0.0:
     dependencies:

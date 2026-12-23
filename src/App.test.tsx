@@ -22,13 +22,6 @@ vi.mock('@uiw/react-codemirror', () => ({
 
 vi.mock('virtual:pwa-register', () => ({ registerSW: vi.fn() }));
 
-vi.mock('mermaid', () => ({
-  default: {
-    initialize: vi.fn(),
-    render: vi.fn(async () => ({ svg: '<svg></svg>' })),
-  },
-}));
-
 describe('App', () => {
   it('renders header, editor and preview', async () => {
     render(<App />);
