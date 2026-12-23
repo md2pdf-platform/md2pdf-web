@@ -1,6 +1,7 @@
 import { forwardRef, memo } from 'react';
 import Markdown from 'react-markdown';
 import {
+  normalizeMarkdownSource,
   remarkPlugins,
   rehypePlugins,
   remarkRehypeOptions,
@@ -39,7 +40,7 @@ const Preview = memo(
         components={markdownComponents}
         urlTransform={markdownUrlTransform}
       >
-        {source}
+        {normalizeMarkdownSource(source)}
       </Markdown>
     </div>
   )),

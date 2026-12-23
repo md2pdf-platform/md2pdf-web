@@ -219,7 +219,7 @@ importers:
         version: 6.43.13
       '@overklassniy/md2pdf-core':
         specifier: github:md2pdf-platform/md2pdf-core#semver:^0.1.0
-        version: https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/bc0e0b561ca1a634c763271e27ea436ba07fba22
+        version: https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/9e851a0543605561eaa4b707d39630425bf663d4
       '@uiw/codemirror-theme-github':
         specifier: ^4.25.11
         version: 4.25.11(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.43.13)
@@ -1400,8 +1400,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@overklassniy/md2pdf-core@https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/bc0e0b561ca1a634c763271e27ea436ba07fba22':
-    resolution: {gitHosted: true, integrity: sha512-MDV/mGS1VKOJZ7/6StHABIzsPJ7xXthtkyaLgurFzzVV0JLcAQCBQpWr4x7OYcXGOYc2EA9LiZdYB9Lbs8xy8g==, tarball: https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/bc0e0b561ca1a634c763271e27ea436ba07fba22}
+  '@overklassniy/md2pdf-core@https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/9e851a0543605561eaa4b707d39630425bf663d4':
+    resolution: {gitHosted: true, integrity: sha512-7UOHty3vVseYMDVR7HJB/43vBENrKSr/9IMPW0OsrbloeMcXa4b7/cBeTLtLgoco/pwGlA6TcYAy/r/uRJ6iYQ==, tarball: https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/9e851a0543605561eaa4b707d39630425bf663d4}
     version: 0.1.0
     engines: {node: '>=22'}
 
@@ -5427,7 +5427,7 @@ snapshots:
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
-  '@overklassniy/md2pdf-core@https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/bc0e0b561ca1a634c763271e27ea436ba07fba22':
+  '@overklassniy/md2pdf-core@https://codeload.github.com/md2pdf-platform/md2pdf-core/tar.gz/9e851a0543605561eaa4b707d39630425bf663d4':
     dependencies:
       github-markdown-css: 5.9.0
       github-slugger: 2.0.0
