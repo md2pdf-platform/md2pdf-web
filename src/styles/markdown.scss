@@ -31,6 +31,17 @@
     }
   }
 
+  // Unordered list markers by nesting depth. The browser default is
+  // disc -> circle -> square; the design swaps the last two: squares at
+  // the second level, hollow circles (circle, not disc) deeper down.
+  ul ul {
+    list-style-type: square;
+  }
+
+  ul ul ul {
+    list-style-type: circle;
+  }
+
   // Custom :::name containers. Visual language follows GitHub alerts.
   .directive {
     padding: 8px 16px;
