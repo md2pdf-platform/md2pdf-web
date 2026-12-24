@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useDeferredValue, useMemo } from 'react';
 import { useApp } from '../../state/context';
 import type { CursorPosition } from '../Editor/Editor';
 import styles from './StatusBar.module.scss';
@@ -14,15 +14,18 @@ const WORD_PATTERN = /\S+/g;
  */
 export default function StatusBar({ cursor }: StatusBarProps) {
   const { text } = useApp();
+  // Stats lag a few renders behind typing: the O(n) scans stay off the
+  // keystroke path on very large documents.
+  const deferredText = useDeferredValue(text);
 
   const stats = useMemo(() => {
-    const words = text.match(WORD_PATTERN)?.length ?? 0;
+    const words = deferredText.match(WORD_PATTERN)?.length ?? 0;
     return {
       words,
-      chars: text.length,
-      lines: text === '' ? 0 : text.split('\n').length,
+      chars: deferredText.length,
+      lines: deferredText === '' ? 0 : deferredText.split('\n').length,
     };
-  }, [text]);
+  }, [deferredText]);
 
   return (
     <footer className={`${styles.statusbar} no-print`}>

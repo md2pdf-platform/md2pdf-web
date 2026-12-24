@@ -20,6 +20,7 @@ Application source code for md2pdf.
 
 ## Dependencies
 
-React 19, CodeMirror 6, react-markdown. Imports flow downward only:
+React 19, CodeMirror 6, `@overklassniy/md2pdf-core` (markdown pipeline in a
+Web Worker). Imports flow downward only:
 `components` use `state`, `hooks`, `markdown` and `export`; nothing here imports
 upward into `main.tsx` except through `App`.

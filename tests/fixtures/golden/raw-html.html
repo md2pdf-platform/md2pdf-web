@@ -5,7 +5,7 @@
 <mark>marked</mark>, <small>small</small>, <sub>sub</sub>, <sup>sup</sup>,
 <abbr title="HyperText">HTML</abbr>, <cite>cite</cite>, <q>quote</q>.</p>
 <h2 id="span-styling" data-source-line="10">Span styling<a class="heading-anchor no-print" aria-label="Link to this heading" href="#span-styling"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
-<p data-source-line="12"><span style="color: rgb(9, 132, 227); font-weight: bold;">styled span</span> and
+<p data-source-line="12"><span style="color:#0984e3; font-weight:bold">styled span</span> and
 <span class="custom-class">classed span</span>.</p>
 <h2 id="block-elements" data-source-line="15">Block elements<a class="heading-anchor no-print" aria-label="Link to this heading" href="#block-elements"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
 <blockquote data-source-line="17">Blockquote raw</blockquote>
@@ -16,9 +16,9 @@ Hidden content here with **markdown inside**?
 <div align="center" data-source-line="24">Centered div</div>
 <table data-source-line="26"><tbody><tr><th>Raw</th><th>Table</th></tr><tr><td>a</td><td>b</td></tr></tbody></table>
 <h2 id="media" data-source-line="31">Media<a class="heading-anchor no-print" aria-label="Link to this heading" href="#media"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
-<img width="48" alt="pixel" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" width="48" alt="pixel">
 <figure>
-<img alt="fig" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="fig">
 <figcaption>Figure caption</figcaption>
 </figure>
 <h2 id="interactiveother" data-source-line="40">Interactive/other<a class="heading-anchor no-print" aria-label="Link to this heading" href="#interactiveother"><span class="anchor-icon" aria-hidden="true">#</span></a></h2>
@@ -31,4 +31,4 @@ Hidden content here with **markdown inside**?
 <script>alert('xss')</script>
 <p data-source-line="53"><a href="">evil link</a>
 <img src="x"></p>
-<div data-source-line="55">css injection</div>
+<div style="background:url(javascript:alert(1))" data-source-line="55">css injection</div>

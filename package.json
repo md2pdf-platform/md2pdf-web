@@ -40,7 +40,6 @@
     "pagedjs": "^0.4.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-markdown": "^10.1.0",
     "remark-github-blockquote-alert": "^2.1.0"
   },
   "devDependencies": {

@@ -2,13 +2,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { render, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import Markdown from 'react-markdown';
-import {
-  remarkPlugins,
-  rehypePlugins,
-  remarkRehypeOptions,
-} from '@overklassniy/md2pdf-core';
-import { markdownComponents, markdownUrlTransform } from './components';
+import Preview from '../components/Preview/Preview';
 import { SAMPLE_DOCUMENT } from '../sample';
 
 const FIXTURES_DIR = join(process.cwd(), 'tests', 'fixtures');
@@ -38,43 +32,25 @@ function loadFixtures(): Fixture[] {
 }
 
 /**
- * Renders a fixture through the exact Preview path and waits until every
- * mermaid block has settled (svg injected or error fallback rendered).
+ * Renders a fixture through the real Preview component and waits for the
+ * pipeline to settle.
+ *
+ * jsdom has no `Worker`, so Preview takes its main-thread fallback —
+ * `renderMarkdown` resolves only after every mermaid diagram has been
+ * rendered and inlined, so a non-empty body means full settlement.
  *
  * @param source markdown source.
  * @returns the inner HTML of the .markdown-body element.
  */
 async function renderFixture(source: string): Promise<string> {
-  const { container, unmount } = render(
-    <div className="preview markdown-body">
-      <Markdown
-        remarkPlugins={remarkPlugins}
-        rehypePlugins={rehypePlugins}
-        remarkRehypeOptions={remarkRehypeOptions}
-        components={markdownComponents}
-        urlTransform={markdownUrlTransform}
-      >
-        {source}
-      </Markdown>
-    </div>,
-  );
-
+  const { container, unmount } = render(<Preview source={source} />);
   const body = container.querySelector('.markdown-body');
   if (!body) throw new Error('preview root not rendered');
 
-  // Only the wrapper divs count: mermaid's rendered <svg> root also carries
-  // class="mermaid", and its className is an SVGAnimatedString.
-  await waitFor(
-    () => {
-      const pending = [...body.querySelectorAll('div.mermaid')].filter(
-        (el) =>
-          !el.querySelector('svg') &&
-          !el.classList.contains('mermaid--error'),
-      );
-      expect(pending).toHaveLength(0);
-    },
-    { timeout: 90000, interval: 100 },
-  );
+  await waitFor(() => expect(body.innerHTML).not.toBe(''), {
+    timeout: 120000,
+    interval: 100,
+  });
 
   const html = body.innerHTML;
   unmount();

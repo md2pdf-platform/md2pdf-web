@@ -29,7 +29,7 @@ interface MarkdownAreaProps {
  * survives rotation, resize and layout changes.
  *
  * Memoized: cursor updates in App would otherwise re-render the whole
- * subtree — including a full react-markdown pass — on every arrow key.
+ * subtree — including a fresh preview render request — on every arrow key.
  */
 function MarkdownArea({ onCursorChange, previewRef }: MarkdownAreaProps) {
   const { text, setText, scrollSync } = useApp();
