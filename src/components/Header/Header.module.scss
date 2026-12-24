@@ -28,10 +28,17 @@
   height: 20px;
 }
 
-// The star iframe is the least useful item on a narrow screen; hiding it
+// The GitHub star button keeps its `github-button` class after buttons.js
+// swaps the anchor for the rendered widget, so one selector covers both
+// states. It must not shrink inside the scrollable header.
+.github-button {
+  flex-shrink: 0;
+}
+
+// The star button is the least useful item on a narrow screen; hiding it
 // shortens the scrollable header.
 @media (max-width: 400px) {
-  iframe.project {
+  .github-button {
     display: none;
   }
 }

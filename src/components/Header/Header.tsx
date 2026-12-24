@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import UploadButton from './UploadButton';
 import ExportMenu from './ExportMenu';
 import SettingsPanel from './SettingsPanel';
@@ -12,6 +12,25 @@ import styles from './Header.module.scss';
 interface HeaderProps {
   /** Resolves the live .markdown-body element for export actions. */
   getPreviewEl: () => HTMLElement | null;
+}
+
+const BUTTONS_SCRIPT_SRC = 'https://buttons.github.io/buttons.js';
+
+/**
+ * Loads the official GitHub buttons script once per page.
+ *
+ * Injected after mount rather than from index.html so the scan for
+ * `a.github-button` anchors always runs after React has rendered the
+ * anchor — the script replaces it with the styled button in place.
+ * When the script cannot load (offline, CSP), the plain link remains.
+ */
+function ensureGitHubButtonScript(): void {
+  if (document.querySelector(`script[src="${BUTTONS_SCRIPT_SRC}"]`)) return;
+  const script = document.createElement('script');
+  script.async = true;
+  script.defer = true;
+  script.src = BUTTONS_SCRIPT_SRC;
+  document.head.appendChild(script);
 }
 
 /**
@@ -32,6 +51,8 @@ export default function Header({ getPreviewEl }: HeaderProps) {
   } = useApp();
 
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(ensureGitHubButtonScript, []);
 
   const onPrint = () => {
     const previewEl = getPreviewEl();
@@ -74,16 +95,18 @@ export default function Header({ getPreviewEl }: HeaderProps) {
   return (
     <header className={`${styles.header} no-print`}>
       <p className={styles.project}>md2pdf</p>
-      <iframe
-        title="github-button"
-        className={styles.project}
-        style={{ display: 'block' }}
-        src="https://ghbtns.com/github-btn.html?user=overklassniy&repo=md2pdf&type=star&count=true"
-        frameBorder="0"
-        scrolling="0"
-        width="100px"
-        height="20px"
-      />
+      {/* Official GitHub star button: buttons.js replaces this anchor with
+          the styled widget on load; without it the plain link remains. */}
+      <a
+        className="github-button"
+        href="https://github.com/md2pdf-platform/md2pdf-web"
+        data-color-scheme="no-preference: light; light: light; dark: dark;"
+        data-size="large"
+        data-show-count="true"
+        aria-label="Star md2pdf-platform/md2pdf-web on GitHub"
+      >
+        Star
+      </a>
 
       <div className={styles.menu}>
         <UploadButton onFile={setText} />
