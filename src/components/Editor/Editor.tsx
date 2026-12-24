@@ -5,6 +5,7 @@ import { languages } from '@codemirror/language-data';
 import { EditorView } from '@codemirror/view';
 import { githubLight } from '@uiw/codemirror-theme-github';
 import { imagePaste } from './imagePaste';
+import { directiveFolding } from './directiveFolding';
 import styles from './Editor.module.scss';
 
 export interface CursorPosition {
@@ -29,7 +30,8 @@ interface EditorProps {
  * Markdown source editor backed by CodeMirror 6.
  *
  * Features: GFM markdown highlighting with fenced-code language support,
- * GitHub light theme, image paste/drop embedding, cursor tracking.
+ * GitHub light theme, image paste/drop embedding, cursor tracking, and
+ * code folding for sections, blocks and `:::` container directives.
  */
 export default function Editor({
   value,
@@ -42,6 +44,7 @@ export default function Editor({
   const extensions = useMemo(
     () => [
       markdown({ base: markdownLanguage, codeLanguages: languages }),
+      directiveFolding,
       imagePaste(),
       EditorView.lineWrapping,
       EditorView.updateListener.of((update) => {
@@ -72,7 +75,7 @@ export default function Editor({
         extensions={extensions}
         theme={githubLight}
         height="100%"
-        basicSetup={{ lineNumbers: true, foldGutter: false }}
+        basicSetup={{ lineNumbers: true, foldGutter: true }}
         className={styles.codemirror}
       />
     </div>
