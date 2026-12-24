@@ -101,7 +101,6 @@ export default function Header({ getPreviewEl }: HeaderProps) {
         className="github-button"
         href="https://github.com/md2pdf-platform/md2pdf-web"
         data-color-scheme="no-preference: light; light: light; dark: dark;"
-        data-size="large"
         data-show-count="true"
         aria-label="Star md2pdf-platform/md2pdf-web on GitHub"
       >
